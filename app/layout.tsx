@@ -1,26 +1,31 @@
 import './globals.css'
 import './olivia.css'
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Dancing_Script, Manrope } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import OliviaChat from '../components/OliviaChat'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
+const cormorant = localFont({
+  src: './fonts/cormorant-garamond-latin.woff2',
   variable: '--font-display',
-  weight: ['500', '600', '700'],
+  weight: '500 700',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const manrope = Manrope({
-  subsets: ['latin'],
+const manrope = localFont({
+  src: './fonts/manrope-latin.woff2',
   variable: '--font-sans',
-  weight: ['400', '500', '600', '700'],
+  weight: '400 700',
+  display: 'swap',
 })
 
-const dancingScript = Dancing_Script({
-  subsets: ['latin'],
+const dancingScript = localFont({
+  src: './fonts/dancing-script-latin.woff2',
   variable: '--font-script',
-  weight: ['500', '600', '700'],
+  weight: '500 700',
+  display: 'swap',
+  adjustFontFallback: false,
 })
 
 export const metadata: Metadata = {
