@@ -27,7 +27,7 @@ try {
   for (const locale of ['es', 'en', 'fr', 'it']) {
     await page.goto(site + (locale === 'es' ? '/' : '/' + locale))
     assert.equal(await page.locator('#navidad article').count(), 5)
-    assert.equal(await page.locator('[data-cusi-slide]').count(), 6)
+    assert.equal(await page.locator('[data-cusi-slide]').count(), 9)
     for (let index = 0; index < 4; index++) assert.equal(await page.locator(`[data-cusi-slide="flowers-${index}"]`).count(), 1)
     for (const [slug, title, amount] of products) {
       const card = page.locator('#' + slug)

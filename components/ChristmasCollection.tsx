@@ -81,7 +81,7 @@ function ChristmasProductCard({ product, locale }: { product: ChristmasProduct; 
   const message = `${text.message} ${product.title}, ${selected.code} (${dimensions(selected)}), ${price(selected.price)}.`
 
   return (
-    <article id={product.slug} className="grid scroll-mt-28 overflow-hidden rounded-[2rem] bg-white text-[#193b2f] lg:grid-cols-[1fr_1.05fr]">
+    <article id={product.slug} className="christmas-product grid scroll-mt-28 overflow-hidden rounded-[2rem] bg-white text-[#193b2f] lg:grid-cols-[1fr_1.05fr]">
       <div className="relative flex items-center justify-center border-b border-[#e4eae6] bg-white p-6 md:p-10 lg:border-b-0 lg:border-r">
         <Image src={product.image} alt={product.imageAlt} width={product.imageWidth} height={product.imageHeight} sizes="(min-width: 1024px) 45vw, 92vw" className="max-h-[650px] w-full object-contain" />
       </div>
@@ -125,7 +125,7 @@ export default function ChristmasCollection({ products, locale = 'es', content }
   const editorial = content?.copy.find(row => row.locale === locale && row.section === 'christmas_collection')
   const field = (key: string) => editorial ? { 'data-cusi-copy': editorial.id, 'data-cusi-field': key } : {}
   return (
-    <section id="navidad" aria-labelledby="christmas-heading" className="scroll-mt-28 bg-[#123d30] py-14 text-white md:py-20">
+    <section id="navidad" aria-labelledby="christmas-heading" className="christmas-collection scroll-mt-28 py-14 text-white md:py-20">
       <div className="mx-auto w-[92%] max-w-7xl">
         <div className="mb-9 max-w-3xl md:mb-12">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#ebd39d]">{text.eyebrow}</p>

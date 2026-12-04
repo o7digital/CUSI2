@@ -21,14 +21,14 @@ try{
   await page.goto(site+(locale==='es'?'/':'/'+locale));
   await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
   await page.waitForFunction(()=>{const image=document.querySelector('[data-cusi-slide="wp-76"]');return image?.complete&&image.naturalWidth>0;},{},{timeout:25000});
-  assert.equal(await page.locator('[data-cusi-slide]').count(),6);
+  assert.equal(await page.locator('[data-cusi-slide]').count(),9);
   for(let index=0;index<4;index++)assert.equal(await page.locator(`[data-cusi-slide="flowers-${index}"]`).count(),1);
   const titleBox=await page.getByRole('heading',{level:1,name:title,exact:true}).boundingBox();const headerBox=await page.locator('header').boundingBox();assert(titleBox.y>headerBox.y+headerBox.height);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const basket=page.locator('#canasto-con-nochebuenas-premium');
   await basket.locator('label:has(input[value="Gde"])').click();
   const url=decodeURIComponent(await basket.locator('a').getAttribute('href'));assert.match(url,/2,500 MXN/);assert.match(url,/65 cm/);
-  await page.locator('button[aria-label^="3:"]').click();assert.equal(await page.locator('h1').textContent(),locale==='es'?'Flores que hablan por ti, incluso cuando las palabras no alcanzan':await page.locator('h1').textContent());
+  await page.locator('[data-cusi-slide-button="flowers-0"]').click();assert.equal(await page.locator('h1').textContent(),locale==='es'?'Flores que hablan por ti, incluso cuando las palabras no alcanzan':await page.locator('h1').textContent());
   await page.locator('button[aria-label^="1:"]').click();
   await page.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);});
   if(locale==='es')await page.screenshot({path:'test-results/cusi-hero-desktop.png'});
