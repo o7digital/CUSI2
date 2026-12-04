@@ -32,6 +32,37 @@ $products = [
             ['code' => 'Ch', 'height' => 35, 'diameter' => 30, 'price' => 1500],
         ],
     ],
+    [
+        'slug' => 'corona-de-dos-pinos',
+        'title' => 'Corona de Dos Pinos',
+        'image' => 'corona-de-dos-pinos.webp',
+        'alt' => 'Corona navideña de dos pinos con piñas y hojas decorativas',
+        'description' => 'Corona navideña de dos tipos de follaje de pino, con piñas y hojas decorativas. Diámetro de 50 cm.',
+        'sizes' => [
+            ['code' => '50 cm', 'diameter' => 50, 'price' => 1500],
+        ],
+    ],
+    [
+        'slug' => 'corona-ocote',
+        'title' => 'Corona Ocote',
+        'image' => 'corona-ocote.webp',
+        'alt' => 'Corona navideña de ocote con un centro de hojas verdes',
+        'description' => 'Corona navideña de largas agujas de pino ocote con un círculo de hojas verdes. Diámetro de 50 cm.',
+        'sizes' => [
+            ['code' => '50 cm', 'diameter' => 50, 'price' => 1200],
+        ],
+    ],
+    [
+        'slug' => 'corona-de-oyamel-sencilla',
+        'title' => 'Corona de Oyamel Sencilla',
+        'image' => 'corona-de-oyamel-sencilla.webp',
+        'alt' => 'Corona navideña natural de ramas de oyamel',
+        'description' => 'Corona natural de ramas de oyamel para decorar en Navidad. Disponible en diámetros de 40 cm y 50 cm.',
+        'sizes' => [
+            ['code' => '40 cm', 'diameter' => 40, 'price' => 500],
+            ['code' => '50 cm', 'diameter' => 50, 'price' => 600],
+        ],
+    ],
 ];
 
 foreach ($products as $product) {
@@ -40,6 +71,7 @@ foreach ($products as $product) {
         echo json_encode(['id' => $existing->ID, 'already_exists' => true]) . PHP_EOL;
         continue;
     }
+    // Product photographs are tracked in public/navidad; copy missing products' files to /tmp first.
     $image = media_handle_sideload([
         'name' => $product['image'],
         'tmp_name' => '/tmp/' . $product['image'],

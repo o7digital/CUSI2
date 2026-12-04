@@ -18,6 +18,20 @@ The website reads `/wp-json/wp/v2/cusi-navidad?_embed&per_page=100&orderby=date&
 
 Validation: `npm run build`, `npx tsc --noEmit`, the public WordPress response against the supplied sizes/prices, and Firefox checks of the Spanish, English, French and Italian home pages and size selection.
 
+## Additional Christmas wreaths
+
+The December 2026 additions are **Corona de Dos Pinos** (50 cm, 1,500 MXN), **Corona Ocote** (50 cm, 1,200 MXN), and **Corona de Oyamel Sencilla** (40 cm, 500 MXN; 50 cm, 600 MXN). These are additional `cusi_navidad` entries in the same seasonal catalog, with WhatsApp inquiries like the existing Nochebuenas. They do not create or replace WooCommerce products, enable checkout, or change payment, tax or distance-shipping settings. Prices are removed from the photographs; editable catalog prices use the supplied references.
+
+The square, text-free WebP photographs are tracked in `public/navidad/`: `corona-de-dos-pinos.webp`, `corona-ocote.webp`, and `corona-de-oyamel-sencilla.webp`. The original WhatsApp JPEGs remain unchanged. The built-in image generation editor prepared each photo separately with this prompt and its respective source photograph:
+
+> Use case: precise-object-edit. Edit target: the attached original product photograph. Primary request: crop this photograph to the Christmas wreath on the left and remove the entire printed title, dimensions and prices on the right. Output a square catalog product photo with the complete original wreath centered on a pure white background, with a small even margin. Preserve the actual product faithfully: exactly the same foliage, branches, leaves, pinecones, shape, colors and texture as the source. This is a faithful crop and text removal, not a redesign. Do not invent or remove foliage or decorative elements. No text, numbers, prices, logos or watermark anywhere. Keep every edge of the wreath visible.
+
+Wreath sizes require only `code`, `diameter` and `price`. When provided, `height` must be a positive number. Existing Nochebuena heights are retained. The WordPress editor allows an empty height, and the website, WhatsApp link and Studio show only the provided diameter for wreaths.
+
+Deploy `cusi-christmas.php` to the isolated container's existing must-use plugin location. Copy only new product WebP files to `/tmp/` in `o7-wp-cusi-dev`, then run `seed-christmas.php` as `www-data`. The seed skips every existing slug, preserving all prior product edits. Never run this seed against the production WooCommerce database. Deploy the small Studio catalog display update with the existing Railway workflow in `cms/README.md`.
+
+Run `npm test`, `npm run test:studio`, `npx tsc --noEmit`, and `npm run build`. With the website running on port 3001, `node tests/christmas.browser.mjs` verifies all four languages, the three images, both Oyamel selections, the original basket and hero, the 22 regular WooCommerce products and mobile layout in Firefox. Set `CUSI_SITE_URL` for a deployed site and optionally `CUSI_BASELINE_PRODUCTS` to a saved `/api/products` JSON response to compare the original prices and purchase links exactly. This test never submits an order or sends a WhatsApp message.
+
 ## WordPress media optimization
 
 `cusi-media-optimizer.php` is a must-use plugin for both CUSI WordPress installations. It converts static JPEG/PNG photos and oversized WebP uploads to WebP, fits the full photo within 1600 × 1600 without cropping or enlargement, and generates native WordPress/WooCommerce thumbnails. Quality is 80, with a quality-72 retry for full photos over 300 KiB; this is a target rather than a hard file-size limit. Efficient existing WebP files, animation, GIF and SVG are retained. If recompression would enlarge a small photo, its original stays active.

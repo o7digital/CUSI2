@@ -27,6 +27,9 @@ const copy = {
     descriptions: {
       'canasto-con-nochebuenas-premium': 'Red poinsettias in a basket with a red bow and gold details. Available in four sizes for Christmas.',
       'maceta-de-barro-con-nochebuena-premium': 'Premium red poinsettia in a terracotta pot for Christmas.',
+      'corona-de-dos-pinos': 'Christmas wreath with two types of pine foliage, pinecones and decorative leaves. 50 cm in diameter.',
+      'corona-ocote': 'Christmas wreath with long ocote pine needles and a ring of green leaves. 50 cm in diameter.',
+      'corona-de-oyamel-sencilla': 'Natural oyamel fir wreath for Christmas. Available in 40 cm and 50 cm diameters.',
     } as Record<string, string>,
     names: { 'E Gde': 'Extra large', Gde: 'Large', Med: 'Medium', Ch: 'Small' },
     message: 'Hello CUSI FLORES, I would like to order',
@@ -41,6 +44,9 @@ const copy = {
     descriptions: {
       'canasto-con-nochebuenas-premium': 'Poinsettias rouges en panier, avec un nœud rouge aux détails dorés. Quatre tailles pour célébrer Noël.',
       'maceta-de-barro-con-nochebuena-premium': 'Poinsettia rouge premium en pot de terre cuite pour célébrer Noël.',
+      'corona-de-dos-pinos': 'Couronne de Noël composée de deux types de feuillage de pin, de pommes de pin et de feuilles décoratives. Diamètre de 50 cm.',
+      'corona-ocote': 'Couronne de Noël aux longues aiguilles de pin ocote, ornée d’un cercle de feuilles vertes. Diamètre de 50 cm.',
+      'corona-de-oyamel-sencilla': 'Couronne naturelle de sapin oyamel pour Noël. Disponible en diamètres de 40 cm et 50 cm.',
     } as Record<string, string>,
     names: { 'E Gde': 'Très grand', Gde: 'Grand', Med: 'Moyen', Ch: 'Petit' },
     message: 'Bonjour CUSI FLORES, je souhaite commander',
@@ -55,6 +61,9 @@ const copy = {
     descriptions: {
       'canasto-con-nochebuenas-premium': 'Stelle di Natale rosse in un cesto con fiocco rosso e dettagli dorati. Disponibile in quattro misure per Natale.',
       'maceta-de-barro-con-nochebuena-premium': 'Stella di Natale rossa premium in un vaso di terracotta per celebrare il Natale.',
+      'corona-de-dos-pinos': 'Ghirlanda di Natale con due tipi di fogliame di pino, pigne e foglie decorative. Diametro di 50 cm.',
+      'corona-ocote': 'Ghirlanda di Natale con lunghi aghi di pino ocote e un cerchio di foglie verdi. Diametro di 50 cm.',
+      'corona-de-oyamel-sencilla': 'Ghirlanda naturale di abete oyamel per Natale. Disponibile nei diametri di 40 cm e 50 cm.',
     } as Record<string, string>,
     names: { 'E Gde': 'Extra grande', Gde: 'Grande', Med: 'Medio', Ch: 'Piccolo' },
     message: 'Ciao CUSI FLORES, vorrei ordinare',
@@ -68,7 +77,8 @@ function ChristmasProductCard({ product, locale }: { product: ChristmasProduct; 
   const [selectedCode, setSelectedCode] = useState('Ch')
   const selected = product.sizes.find((size) => size.code === selectedCode) || product.sizes[0]
   const price = (amount: number) => `${new Intl.NumberFormat('es-MX', { maximumFractionDigits: 2 }).format(amount)} MXN`
-  const message = `${text.message} ${product.title}, ${selected.code} (${selected.height} cm ${text.height} × ${selected.diameter} cm ${text.diameter}), ${price(selected.price)}.`
+  const dimensions = (size: ChristmasProduct['sizes'][number]) => `${size.height === undefined ? '' : `${size.height} cm ${text.height} × `}${size.diameter} cm ${text.diameter}`
+  const message = `${text.message} ${product.title}, ${selected.code} (${dimensions(selected)}), ${price(selected.price)}.`
 
   return (
     <article id={product.slug} className="grid scroll-mt-28 overflow-hidden rounded-[2rem] bg-white text-[#193b2f] lg:grid-cols-[1fr_1.05fr]">
@@ -89,9 +99,9 @@ function ChristmasProductCard({ product, locale }: { product: ChristmasProduct; 
                 <span className="flex h-full flex-col rounded-xl border border-[#d6dfd9] p-4 transition hover:border-[#123d30] peer-checked:border-[#123d30] peer-checked:bg-[#edf4ef] peer-checked:shadow-[inset_0_0_0_1px_#123d30] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[#123d30]">
                   <span className="flex items-center justify-between gap-2 text-base font-semibold">
                     <span>{text.names[size.code as keyof typeof text.names] || size.code}</span>
-                    <span className="text-sm text-[#68786e]">{size.code}</span>
+                    {text.names[size.code as keyof typeof text.names] && <span className="text-sm text-[#68786e]">{size.code}</span>}
                   </span>
-                  <span className="mt-1 text-sm leading-6 text-[#52645b]">{size.height} cm {text.height} × {size.diameter} cm {text.diameter}</span>
+                  <span className="mt-1 text-sm leading-6 text-[#52645b]">{dimensions(size)}</span>
                   <span className="mt-2 text-base font-semibold">{price(size.price)}</span>
                 </span>
               </label>

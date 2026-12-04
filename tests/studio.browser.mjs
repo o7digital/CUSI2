@@ -50,7 +50,9 @@ try{
  await page.locator('#copy-section').selectOption('flowers_hero');await frame.locator('h1').filter({hasText:'Flores que hablan por ti'}).waitFor();await page.locator('#copy-section').selectOption('christmas_hero');
  await page.screenshot({path:'test-results/cusi-studio-editor.png',fullPage:true});
  await page.locator('[data-tab="photos"]').click();assert.equal(await page.locator('.photo-card').count(),6);
- await page.locator('[data-tab="catalog"]').click();await page.locator('#catalog-grid .photo-card').first().waitFor();assert.equal(await page.locator('#catalog-grid .photo-card').count(),24);
+ await page.locator('[data-tab="catalog"]').click();await page.locator('#catalog-grid .photo-card').first().waitFor();assert.equal(await page.locator('#catalog-grid .photo-card').count(),27);
+ for(const name of ['Corona de Dos Pinos','Corona Ocote','Corona de Oyamel Sencilla'])await page.locator('#catalog-grid').getByRole('heading',{name,exact:true}).waitFor();
+ assert.doesNotMatch(await page.locator('#catalog-grid').textContent(),/undefined|null|NaN/);
  assert.deepEqual(errors,[]);
  console.log('Firefox passed: 4 languages, Nochebuenas first, 4 existing photos, correct WP sizes/prices, mobile layout, editor account, live orders, inline WYSIWYG save, photo library and WP catalog. No orders/messages submitted.');
 }finally{await browser.close();}

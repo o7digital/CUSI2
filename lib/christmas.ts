@@ -1,6 +1,6 @@
 export type ChristmasSize = {
   code: string
-  height: number
+  height?: number
   diameter: number
   price: number
 }
@@ -34,7 +34,8 @@ export async function getChristmasProducts(): Promise<ChristmasProduct[]> {
       const media = product?._embedded?.['wp:featuredmedia']?.[0]
       const sizes: ChristmasSize[] = product?.meta?.cusi_sizes
       if (!Number.isSafeInteger(product?.id) || !product?.slug || !product?.title?.rendered || !media?.source_url || !Array.isArray(sizes) || !sizes.length ||
-        sizes.some((size) => !size.code || [size.height, size.diameter, size.price].some((value) => !Number.isFinite(value) || value <= 0))) {
+        sizes.some((size) => !size.code || [size.diameter, size.price].some((value) => !Number.isFinite(value) || value <= 0) ||
+          (size.height !== undefined && (!Number.isFinite(size.height) || size.height <= 0)))) {
         console.error('Incomplete WordPress Christmas product', product?.id)
         return []
       }

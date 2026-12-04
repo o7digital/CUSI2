@@ -33,7 +33,7 @@ add_action('init', static function () {
                     'diameter' => ['type' => 'number', 'minimum' => 1],
                     'price' => ['type' => 'number', 'minimum' => 1],
                 ],
-                'required' => ['code', 'height', 'diameter', 'price'],
+                'required' => ['code', 'diameter', 'price'],
                 'additionalProperties' => false,
             ],
         ]],
@@ -52,13 +52,13 @@ add_action('add_meta_boxes_cusi_navidad', static function () {
                 return ['code' => $code, 'height' => '', 'diameter' => '', 'price' => ''];
             }, ['E Gde', 'Gde', 'Med', 'Ch']);
         }
-        echo '<p>Precios finales en pesos mexicanos. Dimensiones en centímetros.</p>';
+        echo '<p>Precios finales en pesos mexicanos. Dimensiones en centímetros. Para coronas, indica solo el diámetro y deja la altura vacía.</p>';
         echo '<table class="widefat"><thead><tr><th>Tamaño</th><th>Altura (cm)</th><th>Diámetro (cm)</th><th>Precio (MXN)</th></tr></thead><tbody>';
         foreach ($sizes as $index => $size) {
             echo '<tr>';
             foreach (['code', 'height', 'diameter', 'price'] as $field) {
                 $type = $field === 'code' ? 'text' : 'number';
-                echo '<td><input style="width:100%" type="' . esc_attr($type) . '" name="cusi_sizes[' . (int) $index . '][' . esc_attr($field) . ']" value="' . esc_attr($size[$field] ?? '') . '" aria-label="' . esc_attr($field . ' ' . ($size['code'] ?? '')) . '"' . ($type === 'number' ? ' min="1" step="0.01"' : '') . ' required></td>';
+                echo '<td><input style="width:100%" type="' . esc_attr($type) . '" name="cusi_sizes[' . (int) $index . '][' . esc_attr($field) . ']" value="' . esc_attr($size[$field] ?? '') . '" aria-label="' . esc_attr($field . ' ' . ($size['code'] ?? '')) . '"' . ($type === 'number' ? ' min="1" step="0.01"' : '') . ($field === 'height' ? '' : ' required') . '></td>';
             }
             echo '</tr>';
         }
@@ -76,14 +76,16 @@ add_action('save_post_cusi_navidad', static function ($post_id) {
     $submitted = isset($_POST['cusi_sizes']) && is_array($_POST['cusi_sizes']) ? wp_unslash($_POST['cusi_sizes']) : [];
     $sizes = [];
     foreach ($submitted as $row) {
-        if (!is_array($row) || empty($row['code']) || !is_numeric($row['height'] ?? null) ||
+        $height = is_array($row) ? ($row['height'] ?? '') : '';
+        if (!is_array($row) || empty($row['code']) ||
+            ($height !== '' && (!is_numeric($height) || (float) $height <= 0)) ||
             !is_numeric($row['diameter'] ?? null) || !is_numeric($row['price'] ?? null) ||
-            (float) $row['height'] <= 0 || (float) $row['diameter'] <= 0 || (float) $row['price'] <= 0) {
+            (float) $row['diameter'] <= 0 || (float) $row['price'] <= 0) {
             return;
         }
         $sizes[] = [
             'code' => sanitize_text_field($row['code']),
-            'height' => (float) $row['height'],
+            ...($height !== '' ? ['height' => (float) $height] : []),
             'diameter' => (float) $row['diameter'],
             'price' => round((float) $row['price'], 2),
         ];
